@@ -3,6 +3,7 @@ package cl.karubag.direccion.service;
 import cl.karubag.direccion.dto.DireccionDTO;
 import cl.karubag.direccion.model.Direccion;
 import cl.karubag.direccion.repository.DireccionRepository;
+import cl.karubag.direccion.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,7 +34,7 @@ public class DireccionService {
 
     public DireccionDTO obtenerPorId(Long id) {
         Direccion direccion = direccionRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Dirección no encontrada con id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Dirección no encontrada con id: " + id));
         return toDTO(direccion);
     }
 
